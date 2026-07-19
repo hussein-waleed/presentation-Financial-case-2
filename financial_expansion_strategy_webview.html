@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استراتيجية التوسع المالي لشركة ناشئة</title>
+  <meta name="description" content="Financial Expansion Strategy for a startup like Breadfast" />
+  <style>
+    :root{
+      --bg:#0f172a;
+      --panel:#111827;
+      --card:#1f2937;
+      --card-2:#273449;
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --accent:#fbbf24;
+      --accent-2:#f59e0b;
+      --green:#22c55e;
+      --red:#ef4444;
+      --blue:#38bdf8;
+      --border:rgba(255,255,255,.08);
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at top right, rgba(251,191,36,.12), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(56,189,248,.08), transparent 35%),
+        var(--bg);
+      color:var(--text);
+      font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+      line-height:1.8;
+    }
+
+    .container{width:min(1180px,92%);margin:auto}
+    .hero{
+      padding:72px 0 42px;
+      text-align:center;
+    }
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border:1px solid rgba(251,191,36,.35);
+      background:rgba(251,191,36,.08);
+      color:var(--accent);
+      border-radius:999px;
+      font-weight:700;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0;
+      font-size:clamp(34px,5vw,64px);
+      line-height:1.15;
+      letter-spacing:-1px;
+    }
+    .hero p{
+      max-width:760px;
+      margin:18px auto 0;
+      color:var(--muted);
+      font-size:18px;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:blur(14px);
+      background:rgba(15,23,42,.75);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+    }
+    nav .nav-wrap{
+      display:flex;
+      gap:12px;
+      overflow:auto;
+      padding:12px 0;
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:9px 14px;
+      border-radius:10px;
+      white-space:nowrap;
+      transition:.2s ease;
+    }
+    nav a:hover{
+      background:rgba(251,191,36,.10);
+      color:var(--accent);
+    }
+
+    section{padding:34px 0}
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:20px;
+    }
+    .section-title h2{margin:0;font-size:30px}
+    .section-title span{color:var(--accent)}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:18px;
+    }
+    .card{
+      background:linear-gradient(180deg,var(--card),var(--panel));
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .card h3{
+      margin:0 0 10px;
+      color:var(--accent);
+      font-size:20px;
+    }
+    .card p{margin:0;color:var(--muted)}
+    .card ul{margin:12px 0 0;padding-right:20px;color:var(--muted)}
+    strong{color:#fff}
+
+    .timeline{
+      position:relative;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-top:26px;
+    }
+    .timeline::before{
+      content:"";
+      position:absolute;
+      top:34px;
+      right:7%;
+      left:7%;
+      height:4px;
+      background:linear-gradient(90deg,var(--accent-2),var(--accent));
+      border-radius:999px;
+    }
+    .quarter{
+      position:relative;
+      text-align:center;
+      z-index:1;
+    }
+    .q-circle{
+      width:70px;height:70px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      margin:0 auto 18px;
+      background:var(--accent);
+      color:#111827;
+      font-weight:900;
+      font-size:22px;
+      box-shadow:0 8px 20px rgba(251,191,36,.25);
+    }
+    .quarter .content{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:18px;
+      border-radius:15px;
+      min-height:160px;
+    }
+    .quarter h4{margin:0 0 8px;color:#fff}
+    .quarter p{margin:4px 0;color:var(--muted);font-size:14px}
+
+    .roadmap{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .node{
+      flex:1 1 150px;
+      text-align:center;
+      background:linear-gradient(180deg,#fbbf24,#f59e0b);
+      color:#111827;
+      padding:18px 12px;
+      border-radius:15px;
+      font-weight:800;
+    }
+    .arrow{
+      color:var(--accent);
+      font-size:28px;
+      font-weight:900;
+    }
+
+    .table-wrap{
+      overflow:auto;
+      border-radius:16px;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:720px;
+      background:var(--panel);
+    }
+    th,td{
+      padding:15px 16px;
+      text-align:right;
+      border-bottom:1px solid var(--border);
+    }
+    th{
+      background:var(--accent);
+      color:#111827;
+      font-weight:800;
+    }
+    tr:hover td{background:rgba(255,255,255,.025)}
+    td{color:var(--muted)}
+    td strong{color:#fff}
+
+    .budget-bars{display:grid;gap:16px;margin-top:20px}
+    .bar-row{
+      display:grid;
+      grid-template-columns:170px 1fr 60px;
+      align-items:center;
+      gap:14px;
+    }
+    .bar-label{font-weight:700}
+    .bar-bg{
+      height:14px;
+      background:#0b1220;
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid var(--border);
+    }
+    .bar-fill{
+      height:100%;
+      background:linear-gradient(90deg,var(--accent-2),var(--accent));
+      border-radius:999px;
+    }
+    .bar-value{color:var(--accent);font-weight:800}
+
+    .kpis{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:16px;
+    }
+    .kpi{
+      padding:22px;
+      background:linear-gradient(180deg,var(--card-2),var(--card));
+      border:1px solid var(--border);
+      border-radius:16px;
+      text-align:center;
+    }
+    .kpi .value{
+      font-size:34px;
+      font-weight:900;
+      color:var(--accent);
+      line-height:1;
+      margin-bottom:8px;
+    }
+    .kpi .label{color:var(--muted);font-size:14px}
+
+    .risk-high{color:#fecaca;font-weight:800}
+    .risk-medium{color:#fde68a;font-weight:800}
+
+    .outcomes{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:16px;
+    }
+    .outcome{
+      padding:18px;
+      background:rgba(34,197,94,.08);
+      border:1px solid rgba(34,197,94,.22);
+      border-radius:14px;
+      color:#dcfce7;
+    }
+
+    .framework-footer{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+      margin-top:18px;
+    }
+    .framework-footer span{
+      padding:9px 13px;
+      border-radius:999px;
+      background:rgba(251,191,36,.1);
+      border:1px solid rgba(251,191,36,.25);
+      color:var(--accent);
+      font-weight:700;
+    }
+
+    footer{
+      padding:40px 0 50px;
+      text-align:center;
+      color:#94a3b8;
+    }
+
+    @media(max-width:800px){
+      .timeline{grid-template-columns:1fr}
+      .timeline::before{display:none}
+      .quarter{text-align:right}
+      .q-circle{margin:0 0 14px auto}
+      .roadmap{flex-direction:column}
+      .arrow{transform:rotate(90deg)}
+      .bar-row{grid-template-columns:1fr}
+      .bar-value{text-align:left}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Breadfast Case • Financial Expansion Strategy</div>
+      <h1>📊 استراتيجية التوسع المالي<br>لشركة ناشئة</h1>
+      <p>
+        دراسة حالة لشركة تعمل في مجال <strong>Quick Commerce</strong> وتسعى إلى التوسع خلال
+        <strong>12 شهرًا</strong> مع الحفاظ على <strong>Cash Flow</strong> وتحسين
+        <strong>Profitability</strong>.
+      </p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container nav-wrap">
+      <a href="#framework">Prompt Framework</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#budget">Budget Allocation</a>
+      <a href="#quarterly">Quarterly Strategy</a>
+      <a href="#kpis">KPIs</a>
+      <a href="#risks">Risk Matrix</a>
+      <a href="#projection">Financial Projection</a>
+      <a href="#outcomes">Expected Outcomes</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section id="framework">
+      <div class="section-title"><span>🧩</span><h2>Prompt Framework</h2></div>
+      <div class="grid">
+        <div class="card">
+          <h3>👤 Role (الدور)</h3>
+          <p>
+            تصرف كمحلل مالي <strong>(Senior Financial Analyst)</strong> يمتلك خبرة تزيد عن
+            10 سنوات في تحليل الشركات الناشئة <strong>(Startups)</strong> وشركات
+            <strong>E-commerce</strong> و<strong>Quick Commerce</strong> مثل Breadfast.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>🌍 Context (السياق)</h3>
+          <p>
+            شركة ناشئة تعمل في توصيل المنتجات اليومية، وتريد التوسع خلال 12 شهرًا بميزانية
+            محدودة، مع التركيز على النمو المستدام والحفاظ على <strong>Cash Flow</strong>.
+          </p>
+          <ul>
+            <li>العمل حاليًا في مدينة واحدة.</li>
+            <li>قاعدة عملاء مستقرة.</li>
+            <li>الحاجة إلى تحسين Profitability.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>✅ Task (المهمة)</h3>
+          <ul>
+            <li>خطة التوسع الجغرافي.</li>
+            <li>Budget Allocation.</li>
+            <li>Revenue & Cost Forecast.</li>
+            <li>KPIs وRisk Analysis.</li>
+            <li>Quarterly Objectives وROI.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>📄 Format (الشكل)</h3>
+          <ul>
+            <li>Timeline</li>
+            <li>Roadmap</li>
+            <li>Quarterly Plan</li>
+            <li>KPI Dashboard</li>
+            <li>Risk Matrix</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>⚠ Constraints (القيود)</h3>
+          <ul>
+            <li>ميزانية محدودة.</li>
+            <li>التوسع التدريجي.</li>
+            <li>مدة التنفيذ سنة واحدة.</li>
+            <li>التركيز على Profitability.</li>
+            <li>توصيات عملية وقابلة للتطبيق.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-title"><span>📅</span><h2>الخطة الزمنية (Timeline)</h2></div>
+      <div class="timeline">
+        <div class="quarter">
+          <div class="q-circle">Q1</div>
+          <div class="content">
+            <h4>التأسيس والتحسين</h4>
+            <p>التخطيط المالي</p>
+            <p>تحسين Operations</p>
+            <p>بناء الفريق</p>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="q-circle">Q2</div>
+          <div class="content">
+            <h4>التوسع الأول</h4>
+            <p>دخول مدينة جديدة</p>
+            <p>Marketing Campaign</p>
+            <p>إنشاء Warehouse</p>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="q-circle">Q3</div>
+          <div class="content">
+            <h4>التوسع التشغيلي</h4>
+            <p>زيادة Fleet</p>
+            <p>Strategic Partnerships</p>
+            <p>Customer Growth</p>
+          </div>
+        </div>
+        <div class="quarter">
+          <div class="q-circle">Q4</div>
+          <div class="content">
+            <h4>تحسين الربحية</h4>
+            <p>Profit Optimization</p>
+            <p>Performance Review</p>
+            <p>التخطيط للتوسع القادم</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-title"><span>🛣</span><h2>خارطة الطريق (Roadmap)</h2></div>
+      <div class="roadmap">
+        <div class="node">Funding</div>
+        <div class="arrow">←</div>
+        <div class="node">Operations Optimization</div>
+        <div class="arrow">←</div>
+        <div class="node">Geographic Expansion</div>
+        <div class="arrow">←</div>
+        <div class="node">Customer Acquisition</div>
+        <div class="arrow">←</div>
+        <div class="node">Revenue Growth</div>
+        <div class="arrow">←</div>
+        <div class="node">Profitability</div>
+      </div>
+    </section>
+
+    <section id="budget">
+      <div class="section-title"><span>💰</span><h2>Budget Allocation</h2></div>
+      <div class="card">
+        <div class="budget-bars">
+          <div class="bar-row">
+            <div class="bar-label">Operations</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:35%"></div></div>
+            <div class="bar-value">35%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Marketing</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:25%"></div></div>
+            <div class="bar-value">25%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Technology</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div>
+            <div class="bar-value">20%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Hiring</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:15%"></div></div>
+            <div class="bar-value">15%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Emergency Reserve</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:5%"></div></div>
+            <div class="bar-value">5%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quarterly">
+      <div class="section-title"><span>📈</span><h2>Quarterly Strategy</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الربع</th>
+              <th>الهدف</th>
+              <th>النتيجة المتوقعة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Q1</strong></td>
+              <td>تحسين العمليات وتقليل التكاليف</td>
+              <td>خفض المصروفات 10%</td>
+            </tr>
+            <tr>
+              <td><strong>Q2</strong></td>
+              <td>التوسع في مدينة جديدة</td>
+              <td>زيادة الإيرادات 20%</td>
+            </tr>
+            <tr>
+              <td><strong>Q3</strong></td>
+              <td>توسيع الأسطول والشراكات</td>
+              <td>زيادة الطلبات 30%</td>
+            </tr>
+            <tr>
+              <td><strong>Q4</strong></td>
+              <td>تحسين الربحية</td>
+              <td>تحقيق Cash Flow إيجابي</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="kpis">
+      <div class="section-title"><span>📊</span><h2>Key Performance Indicators (KPIs)</h2></div>
+      <div class="kpis">
+        <div class="kpi"><div class="value">+35%</div><div class="label">Daily Orders</div></div>
+        <div class="kpi"><div class="value">85%</div><div class="label">Customer Retention</div></div>
+        <div class="kpi"><div class="value">-15%</div><div class="label">Customer Acquisition Cost (CAC)</div></div>
+        <div class="kpi"><div class="value">30%</div><div class="label">Gross Margin</div></div>
+        <div class="kpi"><div class="value">95%</div><div class="label">On-Time Delivery</div></div>
+        <div class="kpi"><div class="value">+20%</div><div class="label">Average Order Value (AOV)</div></div>
+      </div>
+    </section>
+
+    <section id="risks">
+      <div class="section-title"><span>⚠</span><h2>Risk Matrix</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الخطر</th>
+              <th>التأثير</th>
+              <th>الحل</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ارتفاع تكاليف Marketing</td>
+              <td class="risk-high">مرتفع</td>
+              <td>التركيز على Digital Marketing</td>
+            </tr>
+            <tr>
+              <td>ضعف Cash Flow</td>
+              <td class="risk-high">مرتفع</td>
+              <td>التحكم في المصروفات ومراجعة Cash Burn</td>
+            </tr>
+            <tr>
+              <td>المنافسة القوية</td>
+              <td class="risk-medium">متوسط</td>
+              <td>برامج Customer Loyalty</td>
+            </tr>
+            <tr>
+              <td>تأخير العمليات</td>
+              <td class="risk-medium">متوسط</td>
+              <td>Automation وتحسين Operations</td>
+            </tr>
+            <tr>
+              <td>انخفاض الطلب</td>
+              <td class="risk-medium">متوسط</td>
+              <td>Promotions وتحليل Customer Data</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="projection">
+      <div class="section-title"><span>📉</span><h2>Financial Projection</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الربع</th>
+              <th>Revenue</th>
+              <th>Cost</th>
+              <th>Profit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Q1</strong></td><td>100%</td><td>95%</td><td>5%</td></tr>
+            <tr><td><strong>Q2</strong></td><td>125%</td><td>105%</td><td>20%</td></tr>
+            <tr><td><strong>Q3</strong></td><td>150%</td><td>118%</td><td>32%</td></tr>
+            <tr><td><strong>Q4</strong></td><td>180%</td><td>135%</td><td>45%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="outcomes">
+      <div class="section-title"><span>🎯</span><h2>الأهداف المتوقعة (Expected Outcomes)</h2></div>
+      <div class="outcomes">
+        <div class="outcome">التوسع في أسواق جديدة.</div>
+        <div class="outcome">زيادة قاعدة العملاء.</div>
+        <div class="outcome">تحسين كفاءة Operations.</div>
+        <div class="outcome">الحفاظ على Cash Flow.</div>
+        <div class="outcome">زيادة Revenue.</div>
+        <div class="outcome">تحقيق Profitability.</div>
+        <div class="outcome">الاستعداد لجولة توسع جديدة.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title"><span>📌</span><h2>الخلاصة (Conclusion)</h2></div>
+      <div class="card">
+        <p>
+          تعتمد الاستراتيجية على <strong>التوسع التدريجي</strong> مع الحفاظ على الاستقرار المالي
+          من خلال تحسين العمليات التشغيلية، والاستثمار الذكي في Marketing، ومراقبة
+          <strong>KPIs</strong>، وإدارة المخاطر بشكل مستمر، وتحقيق نمو مستدام وربحية طويلة المدى.
+        </p>
+        <div class="framework-footer">
+          <span>Role</span>
+          <span>Context</span>
+          <span>Task</span>
+          <span>Format</span>
+          <span>Constraints</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Prepared as a Web View for Obsidian or any modern browser
+  </footer>
+
+</body>
+</html>
